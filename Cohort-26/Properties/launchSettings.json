@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Cohort-26": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}

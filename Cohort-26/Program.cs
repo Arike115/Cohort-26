@@ -1,4 +1,5 @@
 ﻿
+
 using Cohort_26;
 
 public class Program
@@ -6,25 +7,22 @@ public class Program
     
     private static void Main(string[] args) //behaviour //data
     {
-        MethodDetails.Method1();
-        string result = MethodDetails.Method2();
-        int xy = MethodDetails.Method3(45, 90);
-        MethodDetails.Method4("grace", 25);
-        //Console.WriteLine(result);
-        //StaticFeature.Feature();
-        //StaticFeature.Name = "grace";
-        //StaticFeature.Course = "C#";
+        const int x = 78;
+       Console.WriteLine(x);
+        WeekDays wr = WeekDays.Monday;
+        Console.WriteLine(wr);
+       
+        //instantiation of class tutor
+        Tutor tutor = new Tutor();
+        tutor.StartLesson();
+        tutor.EndLesson();
+        Student student = new Student();
+        student.CheckActivity();
 
-        //Component.StaticMethod();
 
-        ////class    //object         //constructor 
-        //Component nonstatic = new Component(); //instantiation
-        //nonstatic.InstanceMethod();
 
+        //Student.CheckCourseList(); 
+        //Course.CheckCourseUnit();
     }
 
-    private static void NonConditionalStatements()
-    {
-        
-    }
 }

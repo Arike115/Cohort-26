@@ -6,25 +6,32 @@ using System.Threading.Tasks;
 
 namespace Cohort_26
 {
-    public class Student
+    //derived class (child class) can inherit from a base class (parent class) and can also have its own
+    //additional properties and behaviors.
+    public class Student : Course, IActivity 
     {
-        //access  modifier
-        //public - accessible from anywhere
-        //private - accessible only within the class
-        //internal - accessible within the same assembly
-        //protected - accessible within the class and its derived classes
-        int v = 45; //field
-        public static string Name = "John Doe"; //field
-        public static string Course { get; set; } //property
+        public static void RegisterDept()
+        {
+            Console.WriteLine("Department registered successfully");
+            // Code to register a student in a department
+        }
 
-        public static void Study()
+        public void CheckActivity()
         {
-            Console.WriteLine("The student is studying.");
-            AttendClass();
+            Console.WriteLine("activity checked");
         }
-         static void AttendClass()
+
+        public void DoActivity()
         {
-            Console.WriteLine("The student is attending class.");
+            throw new NotImplementedException();
         }
+    }
+    public class Lecture : Student
+    {
+
+    }
+    public class Library
+    {
+
     }
 }

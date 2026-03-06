@@ -7,22 +7,12 @@ public class Program
     
     private static void Main(string[] args) //behaviour //data
     {
-        const int x = 78;
-       Console.WriteLine(x);
-        WeekDays wr = WeekDays.Monday;
-        Console.WriteLine(wr);
-       
-        //instantiation of class tutor
-        Tutor tutor = new Tutor();
-        tutor.StartLesson();
-        tutor.EndLesson();
-        Student student = new Student();
-        student.CheckActivity();
+        StructDetails stm = new StructDetails(45,67);
+        stm.MyResult();
 
-
-
-        //Student.CheckCourseList(); 
-        //Course.CheckCourseUnit();
+        Genericsdetails<string>.GoodbyeText("goodbye"); // developer
+        Genericsdetails<int>.GoodbyeText(7893); // developer2
+        Genericsdetails<int>.Name = 6783;
     }
 
 }

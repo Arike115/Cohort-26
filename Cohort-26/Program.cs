@@ -6,202 +6,113 @@ using System.Collections.Immutable;
 
 public class Program
 {
-    //filtering is the process of selecting a subset of elements from a collection based on a specified
-    //condition or criteria. It allows you to retrieve only the elements that meet certain requirements,
-    //effectively narrowing down the data set to those that are relevant to your needs.
-    //Filtering is commonly used in programming and data manipulation to extract specific information from larger
-    //collections, such as lists, arrays, or databases. where 
-    //projecting
-    //setoperators
-    //qantifiers
-    //aggregation
-    //element operators
-    //ordering
-    //conversion method
-
+    //join in linq is joining 2 sequence of table together using common value
+    //inner join 
+    //left join or left outer join 
+    //right join  or right outer join in linq is when 2 sequence of data are join together using a special common value in both tables
+    //and it picks everything on the right hand side
+    //cross join
+    //group join 
 
     private static void Main(string[] args) //behaviour //data
     {
-        List<Car> cars = new List<Car>()
-        {
-            new Car(){id=1,Name="Toyota",Price=20000,Model=2020},
-            new Car(){id=2,Name="Honda",Price=25000,Model=2021},
-            new Car(){id=3,Name="Ford",Price=30000,Model=2022},
-            new Car(){id=4,Name="BMW",Price=40000,Model=2023},
-            new Car(){id=5,Name="Audi",Price=50000,Model=2024},
-        };
+        List<Author> list = new List<Author>();
+        list.Add(new Author { Name = "prof Ajayi", Address = "Ogba", Age = 45, Id = 101 });
+        list.Add(new Author { Name = "Sis Grace", Address = "Ikeja", Age = 30, Id = 102 });
+        list.Add(new Author { Name = "Dr Esther", Address = "VI", Age = 25, Id = 103 });
+        list.Add(new Author { Name = "prof David", Address = "Lekki", Age = 50, Id = 104 });
+        list.Add(new Author { Name = "prof Paul", Address = "Surulere", Age = 35, Id = 105 });
+        list.Add(new Author { Name = "Dr Oluchi", Address = "Magodo", Age = 55, Id = 106 });
+
+        List<Books> books = new List<Books>();
+
+        books.Add(new Books { AuthorId = 101 , Name ="Lagos Life", Year = 2013, Id = 1 });
+        books.Add(new Books { AuthorId = 104, Name = "Bread Of Life", Year = 1992, Id = 2 });
+        books.Add(new Books { AuthorId = 103, Name = "Edet Lives in Calabar", Year = 2005, Id = 3 });
+        books.Add(new Books { AuthorId = 105, Name = "Sugar Girl", Year = 2012, Id = 4});
+        books.Add(new Books { AuthorId = 106, Name = "Yinka where is your husband", Year = 2024, Id = 5 });
+        books.Add(new Books {  Name = "Campus Life", Year = 2023, Id = 1 });
+
+        leftjoinandright(list, books);
+        //join 
+
+    }
+
+    static void innerjoin (List<Author> authorlist, List<Books> booklist)
+    {
+        //innerjoin 
+        //query syntax 
+        var innerjoin = from a in authorlist
+                        join b in booklist
+                        on a.Id equals b.AuthorId
+                        select new { 
+                            BookName = b.Name,
+                            Authorname = a.Name,
+                            BookYear = b.Year,
+                        };
+
+        //method syntax
+        var innerjoin2 = authorlist.Join(
+                          booklist,
+                          a => a.Id,
+                          b => b.AuthorId,
+                          (a, b) =>new
+                          {
+                              BookName = b.Name,
+                              Authorname = a.Name,
+                              BookYear = b.Year,
+                              AuthorAge = a.Age,
+                          });
 
 
-        //filtering 
-        //method syntax 
-        var filteredCars = cars.Where(car => car.id > 2).ToList();
-
-        //query syntax
-        var filteredCars2 = from car in cars
-                            where car.id > 2
-                            select car;
-
-
-        // foreach (var car in filteredCars)
+        //foreach(var data in innerjoin)
         //{
-        //    Console.WriteLine($"Id: {car.id}, Name: {car.Name}, Price: {car.Price}, Model: {car.Model}");
+        //    Console.WriteLine(" BookName:{0}   \n  AuthorName:{1}  \n  year:{2}", data.BookName,data.Authorname,data.BookYear);
         //}
 
-        //Console.WriteLine("query syntax *****************");
-        // foreach (var car in filteredCars2)
-        //{
-        //    Console.WriteLine($"Id: {car.id}, Name: {car.Name}, Price: {car.Price}, Model: {car.Model}");
-        //}
-        //Projection();
-        //setOperators();
-        //quantifiers();
-        //aggregation();
-        //elementOperators();
-        ordering();
+        foreach (var data in innerjoin2)
+        {
+            Console.WriteLine(" BookName:{0}   \n  AuthorName:{1}  \n  year:{2}  \n  AuthorAge:{3}", data.BookName, data.Authorname, data.BookYear,data.AuthorAge);
+        }
+
+
     }
 
-    static void Projection()
+    static void leftjoinandright(List<Author> authorlist, List<Books> booklist)
     {
-        List<Car> cars = new List<Car>()
-        {
-            new Car(){id=1,Name="Toyota",Price=20000,Model=2020},
-            new Car(){id=2,Name="Honda",Price=25000,Model=2021},
-            new Car(){id=3,Name="Ford",Price=30000,Model=2022},
-            new Car(){id=4,Name="BMW",Price=40000,Model=2023},
-            new Car(){id=5,Name="Audi",Price=50000,Model=2024},
-        };
-        //projection
-        //selecting specific properties from a collection of objects and
-        //creating a new collection that contains only those properties.
 
-        //method syntax 
-        var projectedCars = cars.Where(c => c.id > 2).Select(car => new { car.Name });
-        //query syntax
-        var projectedCars2 = from car in cars
-                             select new { car.Price, car.Model };
-        foreach (var car in projectedCars)
-        {
-            Console.WriteLine($"Name: {car.Name}");
-        }
-        Console.WriteLine("query syntax *****************");
-        foreach (var car in projectedCars2)
-        {
-            Console.WriteLine($"Name: {car.Model}, Price: {car.Price}");
-        }
-    }
+        //left Join
+        //query syntax 
+        var leftjoin = from a in booklist //right
+                       join b in authorlist //left
+                       on a.AuthorId equals b.Id into a2
+                       from a3 in a2.DefaultIfEmpty()
+                       select new
+                       {
 
-    static void setOperators()
-    {
-        int[] Numbers = { 1, 2, 3, 4, 5, 7, 8, 9, 2, 8 };
-        int[] Numbers2 = { 4, 5, 6, 7, 8, 9, 10, 22, 34, 55, 6 };
-        //set operators
-        //union
-        var unionCars = Numbers.Union(Numbers2);
-        //intersect
-        var intersectCars = Numbers.Intersect(Numbers2);
-        //except
-        var exceptCars = Numbers.Except(Numbers2);
+                           AuthorName = a3?.Name ?? "N/A",
+                           BookName = a.Name,
 
-        var distinctcar = Numbers.Distinct();
-        foreach (var car in distinctcar)
+                       };
+
+        //method syntax
+        var leftjoin2 =booklist.GroupJoin(authorlist,
+            a => a.AuthorId,
+            b => b.Id,
+            (a,b) => new {a,a2 = b}).SelectMany ( x => x.a2.DefaultIfEmpty () ,
+            (a, b) => new
+            {
+                BookName = b.Name,
+                Authorname = a?.a.Name ?? "N/A",
+                 AuthorAge= b.Age,
+                BookYear = a?.a.Year ?? 0,
+            });
+
+
+        foreach (var data in leftjoin)
         {
-            Console.WriteLine($"numbers {car}");
+            Console.WriteLine(" BookName:{0}   \n    AuthorName:{1} \n ", data.BookName, data.AuthorName);
         }
     }
 
-    static void quantifiers()
-    {
-        int[] Numbers = { 1, 2, 3, 4, 5, 7, 8, 9, 2, 8 };
-        //quantifiers
-        //all
-        var allGreaterThanZero = Numbers.All(n => n > 0);
-        //any
-        var anyGreaterThanTen = Numbers.Any(n => n < 10);
-        //contains
-        var containsFive = Numbers.Contains(5);
-
-        Console.WriteLine(allGreaterThanZero);
-        Console.WriteLine(anyGreaterThanTen);
-        Console.WriteLine(containsFive);
-    }
-
-    static void aggregation()
-    {
-        int[] Numbers = { 1, 2, 3, 4, 5, 7, 8, 9, 2, 8 };
-        //aggregation
-        //count
-        var count = Numbers.Count();
-        //sum
-        var sum = Numbers.Sum();
-        //average
-        var average = Numbers.Average();
-        //min
-        var min = Numbers.Min();
-        //max
-        var max = Numbers.Max();
-
-        var aggregate = Numbers.Aggregate((a, b) => a * b); //custom aggregation using a lambda expression
-        Console.WriteLine($"Count: {count}");
-        Console.WriteLine($"Sum: {sum}");
-        Console.WriteLine($"Average: {average}");
-        Console.WriteLine($"Min: {min}");
-        Console.WriteLine($"Max: {max}");
-        Console.WriteLine($"Aggregate (Sum): {aggregate}");
-    }
-
-    static void elementOperators()
-    {
-        int[] Numbers = { 1, 2, 3, 4, 5, 7, 8, 9, 2, 18 };
-        int[] Numbers2 = { };
-        //element operators
-        //first
-        var first = Numbers.First();
-        //firstordefault
-        var firstOrDefault = Numbers.FirstOrDefault(n => n > 10); //returns default value (0 for int) if no element satisfies the condition
-        //last
-        var last = Numbers.Last();
-        //lastordefault
-        var lastOrDefault = Numbers.LastOrDefault(n => n > 10); //returns default value (0 for int) if no element satisfies the condition
-        //single
-        var single = Numbers.Single(n => n == 5); //throws an exception if there is not exactly one element that satisfies the condition
-        //singleordefault
-        var singleOrDefault = Numbers.SingleOrDefault(n => n == 10); //returns default value (0 for int) if there is not exactly one element that satisfies the condition
-
-        var elementAt = Numbers.ElementAt(3); //returns the element at the specified index (0-based)
-        var elementAtOrDefault = Numbers.ElementAtOrDefault(10); //returns default value (0 for int) if the index is out of range
-        Console.WriteLine($"First: {first}");
-        Console.WriteLine($"FirstOrDefault: {firstOrDefault}");
-        Console.WriteLine($"Last: {last}");
-        Console.WriteLine($"LastOrDefault: {lastOrDefault}");
-        Console.WriteLine($"Single: {single}");
-        Console.WriteLine($"SingleOrDefault: {singleOrDefault}");
-        Console.WriteLine($"element: {elementAt} ");
-        Console.WriteLine($"elementAtOrDefault: {elementAtOrDefault}");
-    }
-
-    static void ordering()
-    {
-        int[] Numbers = { 1, 2, 3, 4, 5, 7, 8, 9, 2, 18 };
-        //ordering
-        //orderby
-        var orderedNumbers = Numbers.OrderBy(n => n); //ascending order
-        var orderedNumbersDescending = Numbers.OrderByDescending(n => n); //descending order
-        //thenby
-        var thenByNumbers = Numbers.OrderBy(n => n % 2).ThenBy(n => n); //first order by even/odd, then by value
-        Console.WriteLine("Ordered Numbers (Ascending):");
-        foreach (var number in orderedNumbers)
-        {
-            Console.WriteLine(number);
-        }
-        Console.WriteLine("Ordered Numbers (Descending):");
-        foreach (var number in orderedNumbersDescending)
-        {
-            Console.WriteLine(number);
-        }
-        Console.WriteLine("ThenBy Numbers:");
-        foreach (var number in thenByNumbers)
-        {
-            Console.WriteLine(number);
-        }
-    }
 }

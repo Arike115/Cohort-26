@@ -23,3 +23,8 @@ namespace Cohort_26
 
     }
 }
+internal class HashBrown { }
+internal class Coffee { }
+internal class Egg { }
+internal class Juice { }
+internal class Toast { }

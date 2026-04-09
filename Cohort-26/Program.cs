@@ -3,116 +3,179 @@
 
 using Cohort_26;
 using System.Collections.Immutable;
+using System.Threading.Tasks;
 
 public class Program
 {
-    //join in linq is joining 2 sequence of table together using common value
-    //inner join 
-    //left join or left outer join 
-    //right join  or right outer join in linq is when 2 sequence of data are join together using a special common value in both tables
-    //and it picks everything on the right hand side
-    //cross join
-    //group join 
+    //Task in asynchronous programming
+    //async programming is a programming paradigm that allows for non-blocking operations,
+    //enabling a program to perform other tasks while waiting for long-running operations to complete.
+    //This is particularly useful in scenarios such as I/O-bound operations,
+    //where waiting for data from a file or network can cause the program to become unresponsive.
+    //In C#, the async and await keywords are used to implement asynchronous programming.
+    //The async keyword is used to declare a method as asynchronous,
+    //allowing it to use the await keyword to pause execution until a task is complete.
+    //When a method is marked as async, it can return a Task or Task<T> to represent the ongoing operation.
 
-    private static void Main(string[] args) //behaviour //data
+
+    //syncronous programming is a programming paradigm where tasks are executed sequentially,
+    //one after the other. In this model, each task must complete before the next one begins.
+    //This can lead to blocking behavior, especially when dealing with long-running operations
+    //such as file I/O or network requests, as the program will wait for the current task to
+    //finish before moving on to the next one.
+
+
+    //private async static Task Main(string[] args) //behaviour //data
+    //{
+    //    GetBooks();
+    //    await GetBooksAsync();
+    //    await Getwords();
+
+
+    //}
+
+    //static async Task ReturnMethods()
+    //{
+    //    //GetBooks();
+    //   await GetBooksAsync();
+    //    await Getwords();
+
+
+    //}
+
+    ////synchronous method to get authors
+    //static void GetBooks()
+    //{
+    //    List<Books> books = new List<Books>()
+    //    {
+    //        new Books { Id = 1, Name = "Book 1", Year = 2020, AuthorId = 1 },
+    //        new Books { Id = 2, Name = "Book 2", Year = 2021, AuthorId = 2 },
+    //        new Books { Id = 3, Name = "Book 3", Year = 2022, AuthorId = 3 }
+    //    };
+    //     Task.Delay(5000);
+    //    foreach (var book in books)
+    //    {
+    //        Console.WriteLine($"Book ID: {book.Id}, Name: {book.Name}, Year: {book.Year}, Author ID: {book.AuthorId}");
+    //    }
+    //}
+
+    ////asynchronous method to get authors
+    //async static Task GetBooksAsync()
+    //{
+    //    List<Books> books = new List<Books>()
+    //    {
+    //        new Books { Id = 1, Name = "Book 1", Year = 2020, AuthorId = 1 },
+    //        new Books { Id = 2, Name = "Book 2", Year = 2021, AuthorId = 2 },
+    //        new Books { Id = 3, Name = "Book 3", Year = 2022, AuthorId = 3 }
+    //    };
+    //    // Simulate a delay for asynchronous operation
+    //    foreach (var book in books)
+    //    {
+    //        Console.WriteLine($"Book ID: {book.Id}, Name: {book.Name}, Year: {book.Year}, Author ID: {book.AuthorId}");
+    //    }
+    //}
+
+    //async static Task<string> Getwords ()
+    //{
+    //    return "Hello, World!";
+    //}
+
+
+
+
+    // These classes are intentionally empty for the purpose of this example. They are simply marker classes for the purpose of demonstration, contain no properties, and serve no other purpose.
+
+
+
+    static async  Task Main(string[] args)
     {
-        List<Author> list = new List<Author>();
-        list.Add(new Author { Name = "prof Ajayi", Address = "Ogba", Age = 45, Id = 101 });
-        list.Add(new Author { Name = "Sis Grace", Address = "Ikeja", Age = 30, Id = 102 });
-        list.Add(new Author { Name = "Dr Esther", Address = "VI", Age = 25, Id = 103 });
-        list.Add(new Author { Name = "prof David", Address = "Lekki", Age = 50, Id = 104 });
-        list.Add(new Author { Name = "prof Paul", Address = "Surulere", Age = 35, Id = 105 });
-        list.Add(new Author { Name = "Dr Oluchi", Address = "Magodo", Age = 55, Id = 106 });
+        Coffee cup = PourCoffee();
+        Console.WriteLine("coffee is ready");
 
-        List<Books> books = new List<Books>();
+        var  eggsTask = FryEggs(2);
+        var hashBrownsTask =  FryHashBrowns(3);
+        var toastTask = ToastBread(2);
+        
+       var toast = await toastTask;
 
-        books.Add(new Books { AuthorId = 101 , Name ="Lagos Life", Year = 2013, Id = 1 });
-        books.Add(new Books { AuthorId = 104, Name = "Bread Of Life", Year = 1992, Id = 2 });
-        books.Add(new Books { AuthorId = 103, Name = "Edet Lives in Calabar", Year = 2005, Id = 3 });
-        books.Add(new Books { AuthorId = 105, Name = "Sugar Girl", Year = 2012, Id = 4});
-        books.Add(new Books { AuthorId = 106, Name = "Yinka where is your husband", Year = 2024, Id = 5 });
-        books.Add(new Books {  Name = "Campus Life", Year = 2023, Id = 1 });
+        ApplyButter (toast);
+        ApplyJam(toast);
+        Console.WriteLine("Toast is ready");
+        Juice oj = PourOJ();
+        Console.WriteLine("Juice is ready");
 
-        leftjoinandright(list, books);
-        //join 
-
+        var eggs = await eggsTask;
+        Console.WriteLine("eggs are ready");
+        var hashBrowns = await hashBrownsTask;
+        Console.WriteLine("hash browns are ready");
+        Console.WriteLine("breakfast is ready");
     }
 
-    static void innerjoin (List<Author> authorlist, List<Books> booklist)
+    private static Juice PourOJ()
     {
-        //innerjoin 
-        //query syntax 
-        var innerjoin = from a in authorlist
-                        join b in booklist
-                        on a.Id equals b.AuthorId
-                        select new { 
-                            BookName = b.Name,
-                            Authorname = a.Name,
-                            BookYear = b.Year,
-                        };
+        Console.WriteLine("Pouring orange juice");
+        return new Juice();
+    }
 
-        //method syntax
-        var innerjoin2 = authorlist.Join(
-                          booklist,
-                          a => a.Id,
-                          b => b.AuthorId,
-                          (a, b) =>new
-                          {
-                              BookName = b.Name,
-                              Authorname = a.Name,
-                              BookYear = b.Year,
-                              AuthorAge = a.Age,
-                          });
+    private static void ApplyJam(Toast toast)
+    {
+        Console.WriteLine("Putting jam on the toast");
+    }
 
+    private static void ApplyButter(Toast toast)
+    {
 
-        //foreach(var data in innerjoin)
-        //{
-        //    Console.WriteLine(" BookName:{0}   \n  AuthorName:{1}  \n  year:{2}", data.BookName,data.Authorname,data.BookYear);
-        //}
+        Console.WriteLine("Putting butter on the toast");
+    }
 
-        foreach (var data in innerjoin2)
+    private async static Task<Toast> ToastBread(int slices)
+    {
+        for (int slice = 0; slice < slices; slice++)
         {
-            Console.WriteLine(" BookName:{0}   \n  AuthorName:{1}  \n  year:{2}  \n  AuthorAge:{3}", data.BookName, data.Authorname, data.BookYear,data.AuthorAge);
+            Console.WriteLine("Putting a slice of bread in the toaster");
         }
+        Console.WriteLine("Start toasting...");
+        Task.Delay(3000).Wait();
+        Console.WriteLine("Remove toast from toaster");
 
-
+        return new Toast();
     }
 
-    static void leftjoinandright(List<Author> authorlist, List<Books> booklist)
+    private async static Task<HashBrown> FryHashBrowns(int patties)
     {
-
-        //left Join
-        //query syntax 
-        var leftjoin = from a in booklist //right
-                       join b in authorlist //left
-                       on a.AuthorId equals b.Id into a2
-                       from a3 in a2.DefaultIfEmpty()
-                       select new
-                       {
-
-                           AuthorName = a3?.Name ?? "N/A",
-                           BookName = a.Name,
-
-                       };
-
-        //method syntax
-        var leftjoin2 =booklist.GroupJoin(authorlist,
-            a => a.AuthorId,
-            b => b.Id,
-            (a,b) => new {a,a2 = b}).SelectMany ( x => x.a2.DefaultIfEmpty () ,
-            (a, b) => new
-            {
-                BookName = b.Name,
-                Authorname = a?.a.Name ?? "N/A",
-                 AuthorAge= b.Age,
-                BookYear = a?.a.Year ?? 0,
-            });
-
-
-        foreach (var data in leftjoin)
+        Console.WriteLine($"putting {patties} hash brown patties in the pan");
+        Console.WriteLine("cooking first side of hash browns...");
+        Task.Delay(3000).Wait();
+        for (int patty = 0; patty < patties; patty++)
         {
-            Console.WriteLine(" BookName:{0}   \n    AuthorName:{1} \n ", data.BookName, data.AuthorName);
+            Console.WriteLine("flipping a hash brown patty");
         }
+        Console.WriteLine("cooking the second side of hash browns...");
+        Task.Delay(3000).Wait();
+        Console.WriteLine("Put hash browns on plate");
+
+        return new HashBrown();
     }
+
+    private async static Task<Egg> FryEggs(int howMany)
+    {
+        Console.WriteLine("Warming the egg pan...");
+        Task.Delay(3000).Wait();
+        Console.WriteLine($"cracking {howMany} eggs");
+        Console.WriteLine("cooking the eggs ...");
+        Task.Delay(3000).Wait();
+        Console.WriteLine("Put eggs on plate");
+
+        return new Egg();
+    }
+
+    private static Coffee PourCoffee()
+    {
+        Console.WriteLine("Pouring coffee");
+        return new Coffee();
+    }
+
+
+
 
 }

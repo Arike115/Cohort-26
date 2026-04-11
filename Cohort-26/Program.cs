@@ -42,7 +42,7 @@ public class Program
                             select car;
 
 
-        // foreach (var car in filteredCars)
+        //foreach (var car in filteredCars)
         //{
         //    Console.WriteLine($"Id: {car.id}, Name: {car.Name}, Price: {car.Price}, Model: {car.Model}");
         //}
@@ -151,7 +151,7 @@ public class Program
 
     static void elementOperators()
     {
-        int[] Numbers = { 1, 2, 3, 4, 5, 7, 8, 9, 2, 18 };
+        int[] Numbers = { 1, 2, 3, 4, 5, 7, 8, 9, 2, 18,20,25,2 };
         int[] Numbers2 = { };
         //element operators
         //first
